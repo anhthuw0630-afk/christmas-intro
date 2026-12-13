@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas - EDU LIBRARY</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07152b;
+  font-family: Arial, sans-serif;
+}
+
+#christmas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  overflow: hidden;
+  background: #07152b;
+  opacity: 1;
+  transition: opacity 1s ease;
+}
+
+#christmas.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hình nền Giáng Sinh */
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: zoom 7s ease-in-out;
+}
+
+@keyframes zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+/* Tuyết rơi */
+.snow {
+  position: absolute;
+  inset: -100px 0 0;
+  pointer-events: none;
+  z-index: 3;
+
+  background-image:
+    radial-gradient(white 2px, transparent 3px),
+    radial-gradient(white 1px, transparent 2px),
+    radial-gradient(#d9efff 2px, transparent 3px);
+
+  background-size: 75px 75px, 110px 110px, 150px 150px;
+
+  animation: snowfall 5s linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    background-position:
+      0 500px,
+      40px 400px,
+      80px 600px;
+  }
+}
+
+/* Ánh sáng */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    transparent 40%,
+    rgba(0,0,30,0.15) 100%
+  );
+}
+
+/* Dòng thông báo */
+.loading {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+
+  padding: 13px 25px;
+  border: 1px solid rgba(255,220,130,0.8);
+  border-radius: 30px;
+
+  background: rgba(5,20,40,0.65);
+  color: #fff0bd;
+
+  font-size: 13px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 25px rgba(255,210,100,0.7);
+  }
+}
+
+/* Màn hình nhỏ */
+@media(max-width:600px) {
+  .scene {
+    object-position: center;
+  }
+
+  .loading {
+    font-size: 10px;
+    bottom: 5%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="christmas">
+
+  <!-- Hình ông già Noel, tuần lộc và cây thông -->
+  <img
+    class="scene"
+    src="christmas-scene.png"
+    alt="Santa Claus and reindeer at Christmas"
+  >
+
+  <!-- Tuyết -->
+  <div class="snow"></div>
+
+  <!-- Ánh sáng -->
+  <div class="glow"></div>
+
+  <!-- Thông báo -->
+  <div class="loading">
+    ✨ Đang chuyển đến EDU LIBRARY...
+  </div>
+
+</div>
+
+<script>
+
+const intro = document.getElementById("christmas");
+
+const WEBSITE_URL =
+"https://sites.google.com/view/trng-thpt-nguyn-tri/trang-ch%E1%BB%A7";
+
+// Hiển thị 5 giây
+setTimeout(function() {
+
+  // Làm mờ màn hình
+  intro.classList.add("hide");
+
+  // Chuyển sang website chính
+  setTimeout(function() {
+
+    window.location.replace(WEBSITE_URL);
+
+  }, 1000);
+  }, 5000);
+
+</script>
+
+</body>
+</html>
